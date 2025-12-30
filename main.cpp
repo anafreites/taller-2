@@ -1,6 +1,16 @@
 #include <iostream>
+#include <fstream>
 #include "libreria_grafos.h"
 using namespace std;
+
+Nodo_Vertice *leerArchivo() {
+    ifstream arch("grafo.txt");
+    Nodo_Vertice *cabeza = NULL;
+    int origen, destino, peso;
+    while (arch >> origen >> destino >> peso) crearArista(&cabeza, origen, destino, peso);
+    cout << "\n\tArchivo leído correctamente :-).\n";
+    return cabeza;
+}
 
 void printListadeAdyacencia(Nodo_Vertice* cabeza) {
     Nodo_Vertice* actualNodo = cabeza; 
@@ -20,7 +30,8 @@ void printListadeAdyacencia(Nodo_Vertice* cabeza) {
 }
 
 int main() {
-    int opt = -1;
+    int opt = -1, nodoDijkstra = 0;
+    Nodo_Vertice *grafo = leerArchivo();
     
     while(opt != 0){
         cout << "\n\n\t\tTALLER 2: GRAFOS" << endl;
@@ -36,7 +47,7 @@ int main() {
 
         switch (opt){
             case 1: {
-           
+                printListadeAdyacencia(grafo);
                 break;
             }
             case 2: {
