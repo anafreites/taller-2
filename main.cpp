@@ -2,6 +2,23 @@
 #include "libreria_grafos.h"
 using namespace std;
 
+void printListadeAdyacencia(Nodo_Vertice* cabeza) {
+    Nodo_Vertice* actualNodo = cabeza; 
+    cout << "\n--- LISTA DE ADYACENCIA DEL GRAFO ---\n" << endl;
+
+    while (actualNodo != NULL) {
+        cout << "Nodo " << actualNodo->value << " -> "; 
+
+        Nodo_Arista* actualArista = actualNodo->down; 
+        while (actualArista != NULL) { 
+            cout << " ( " << actualArista->destino << " , peso: " << actualArista->peso << " ) ";
+            actualArista = actualArista->next; 
+        }
+        cout << endl;
+        actualNodo = actualNodo->next; 
+    }
+}
+
 int main() {
     int opt = -1;
     
